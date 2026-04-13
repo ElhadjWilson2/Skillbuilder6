@@ -17,7 +17,15 @@ public class SkillBuilder6
      */
     public static double[] prefixAverage(double[] data)
     {
-        //TODO: replace this line with your code.
+        double[] result = new double[data.length];
+        double sum = 0;
+        for(int i = 0; i < data.length; i++) {
+            sum += data[i];
+            result[i] = sum / (i+1);
+
+
+        }
+        return result;
     }
 
     /**
@@ -30,7 +38,11 @@ public class SkillBuilder6
      */
     public static int  indexOf(int searchValue, int[] anArray)
     {
-        //TODO: replace this line with your code.
+        for (int i = 0; i < anArray.length; i++) {
+            if (anArray[i] == searchValue) {
+                return i;
+            }
+        }return -1;
     }
 
     /**
@@ -43,7 +55,11 @@ public class SkillBuilder6
      */
     public static int  indexOf(String s, String[] anArray)
     {
-        //TODO: replace this line with your code.
+        for (int i = 0; i < anArray.length; i++) {
+            if (anArray[i].equals(s)) {
+                return i;
+            }
+        }return -1;
     }
 
     /**
@@ -53,9 +69,22 @@ public class SkillBuilder6
      * @param anArray array in which to search and remove s
      * @return An array with all occurrences of s removed.
      */
-    public static String[] remove(String s, String[] anArray)
-    {
-        //TODO: replace this line with your code.
+    public static String[] remove(String s, String[] anArray) {
+        int count = 0;
+        for (int i = 0; i < anArray.length; i++) {
+            if (!anArray[i].equals(s)) {
+                count++;
+            }
+        }
+        String[] newArr = new String[count];
+        int j = 0;
+        for (int i = 0; i < anArray.length; i++) {
+            if (!anArray[i].equals(s)) {
+                newArr[j] = anArray[i];
+                j++;
+            }
+        }return newArr;
+
     }
 
     /**
@@ -64,6 +93,12 @@ public class SkillBuilder6
      */
     public static void reverse(int[] anArray)
     {
-        //TODO: replace this line with your code.
+        int temp;
+        for (int i = 0; i < anArray.length / 2; i++) {
+            temp = anArray[i];
+            anArray[i] = anArray[anArray.length-1 -i];
+            anArray[anArray.length-1 -i] = temp;
+
+        }
     }
 }
